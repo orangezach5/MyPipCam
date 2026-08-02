@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:;" />
+<title>MyPipCam</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="bubble">
+      <div id="shadowLayer"></div>
+      <div id="clip">
+        <video id="preview" autoplay playsinline muted></video>
+        <div id="noCamera">
+          <span>No camera</span>
+        </div>
+      </div>
+      <div id="border"></div>
+    </div>
+    <div id="hoverDock">
+      <button id="btnMenu" title="Menu">&#8942;</button>
+      <button id="btnRecord" title="Record">&#9679;</button>
+      <button id="btnClose" title="Hide bubble">&times;</button>
+    </div>
+    <div id="recBadge"><span id="recDot"></span><span id="recTime">0:00</span></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

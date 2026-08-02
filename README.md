@@ -13,6 +13,7 @@ Monorepo for **MyPipCam**: Loom-style camera PiP on macOS and in Chrome.
 | Path | What |
 | --- | --- |
 | [`apps/macos`](apps/macos) | macOS companion — floating always-on-top camera bubble for OBS / desktop recording |
+| [`apps/windows`](apps/windows) | Windows companion — same floating camera bubble + screen/window recording, Electron-based |
 | [`apps/extension`](apps/extension) | Chrome extension — screen + camera PiP recording, local library, trim/cut editor |
 | [`apps/web`](apps/web) | Product site + share watch pages (`/w/{shareId}`) and view-count API |
 
@@ -52,15 +53,28 @@ vercel --prod
 ./scripts/install-macos-app.sh
 ```
 
+### Windows app (optional)
+
+```powershell
+cd apps\windows
+npm install
+npm start
+```
+
+Look for the camera icon in the system tray. Build an installer with
+`npm run dist:win` (Windows only — see [`apps/windows/README.md`](apps/windows/README.md)
+for the CI-based build option if you're not on Windows).
+
 Details, Drive OAuth, shared library folder, and pitfalls: [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How the pieces fit together
 
 - **Chrome extension** is the Loom-like capture path: record **this Chrome tab** with a live draggable camera PiP on the page (tab capture), browse clips in a local library, trim/cut, and download. An Advanced path still supports screen/window capture.
 - **macOS app** is the desktop companion: a real always-on-top camera window, plus **Record** (ScreenCaptureKit screen/window capture with PiP) that saves into the shared library folder Chrome uses.
-- **Shared library folder** (optional): both apps can point at the same local folder so Chrome writes recordings to disk and the Mac app browses/plays them. Until a folder is chosen, the extension keeps clips in IndexedDB only.
+- **Windows app** is the same idea on Windows: a real always-on-top camera bubble, plus **Record** (desktop capture with the bubble included automatically) saving into the same shared library folder.
+- **Shared library folder** (optional): the desktop apps can point at the same local folder so Chrome writes recordings to disk and the desktop app browses/plays them. Until a folder is chosen, the extension keeps clips in IndexedDB only.
 
-You can use either alone, or both (e.g. Mac bubble for OBS + extension for quick browser recordings).
+You can use any one alone, or combine them (e.g. desktop bubble for OBS + extension for quick browser recordings).
 
 ---
 
@@ -353,6 +367,46 @@ On-disk layout:
       thumb.jpg        # optional
       transcript.json  # optional
 ```
+
+---
+
+## Windows app
+
+The Windows companion (Electron-based; see [`apps/windows`](apps/windows) for full details and
+architecture) — a Loom-style floating camera bubble that mirrors the macOS app's feature set.
+
+### Features
+
+- Circular/square always-on-top camera bubble; drag to move, scroll to resize
+- Widescreen 16:9 mode at ~80% of the screen
+- Camera + microphone picker (system tray / right-click menu)
+- Border color presets + custom hex, adjustable width, soft drop shadow, mirror toggle
+- **Record…** — pick Screen or a specific Window, optional mic + system audio, then record; the
+  bubble is a real on-screen window so it's captured automatically — no manual PiP compositing
+- Native Recording Library window — play / rename / delete / reveal in Explorer
+- **Open in Chrome…** / **Set Extension ID…** / **Install Chrome Extension…** — same stable
+  extension ID default as macOS, auto-detects installs under Chrome/Edge/Brave/Vivaldi
+- **Open at Login**, system tray icon (no taskbar entry for the bubble itself)
+
+### Setup
+
+```powershell
+cd apps\windows
+npm install
+npm start
+```
+
+Build an installer (Windows only, or via the `windows-app-build` GitHub Actions workflow):
+
+```powershell
+npm run dist:win
+```
+
+### Shared recording library (Windows)
+
+Same on-disk layout as macOS/Chrome (above). Suggested folder: `%USERPROFILE%\Videos\MyPipCam`.
+Choose the same folder in the Chrome extension's Library → Settings so recordings show up in
+both places. Recordings from this app are tagged `"source": "windows-desktop"` in `meta.json`.
 
 ---
 

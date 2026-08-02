@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:; img-src 'self' data:;" />
+<title>MyPipCam Library</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Recording Library</h1>
+      <p id="folderPath">No folder set</p>
+    </div>
+    <div class="actions">
+      <button id="btnChoose">Choose Folder…</button>
+      <button id="btnReveal">Reveal in Explorer</button>
+      <button id="btnChrome">Open in Chrome…</button>
+    </div>
+  </header>
+  <main id="grid"></main>
+  <div id="empty" class="empty" hidden>
+    <p>No recordings yet.</p>
+    <p class="hint">Use the tray icon or bubble menu → Record… to capture your screen with the camera bubble.</p>
+  </div>
+
+  <div id="player" class="player" hidden>
+    <div class="player-inner">
+      <video id="playerVideo" controls></video>
+      <button id="playerClose">Close</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

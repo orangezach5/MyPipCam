@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+<title>MyPipCam</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #1c1e26;
+    color: #f2f3f7;
+    padding: 20px 22px;
+    -webkit-user-select: none;
+  }
+  h1 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #b7bac6;
+    white-space: pre-line;
+    margin: 0 0 14px;
+  }
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #3a3d4a;
+    background: #12131a;
+    color: #f2f3f7;
+    font-size: 13px;
+    outline: none;
+  }
+  input:focus { border-color: #59adfa; }
+  .buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  button {
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #3a3d4a;
+    background: #2a2d3a;
+    color: #f2f3f7;
+    cursor: pointer;
+  }
+  button.primary {
+    background: #59adfa;
+    border-color: #59adfa;
+    color: #0c1220;
+    font-weight: 600;
+  }
+  button:hover { filter: brightness(1.1); }
+</style>
+</head>
+<body>
+  <h1 id="title">MyPipCam</h1>
+  <p id="detail"></p>
+  <input id="field" type="text" spellcheck="false" />
+  <div class="buttons" id="buttons"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

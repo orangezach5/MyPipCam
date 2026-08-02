@@ -1,0 +1,51 @@
+{
+  "name": "mypipcam-windows",
+  "productName": "MyPipCam",
+  "version": "0.1.0",
+  "description": "MyPipCam Windows companion — floating always-on-top camera bubble + screen/window recording with a shared recording library folder compatible with the MyPipCam Chrome extension.",
+  "author": "EarnYour Marketing",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win dir",
+    "pack": "electron-builder --dir",
+    "test:library": "electron test/manual-library-test.js",
+    "test:sources": "electron test/manual-sources-test.js",
+    "test:record-flow": "electron test/manual-record-flow-test.js --use-fake-device-for-media-stream --use-fake-ui-for-media-stream"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.stevenmartinez.MyPipCam.windows",
+    "productName": "MyPipCam",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MyPipCam"
+    }
+  }
+}

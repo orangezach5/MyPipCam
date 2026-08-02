@@ -14,6 +14,7 @@ Deeper product docs: [README.md](README.md) · Human PR norms: [CONTRIBUTING.md]
 | --- | --- | --- |
 | `apps/extension` | Chrome MV3 extension — tab/camera PiP record, library, editor, optional Drive | Vite + CRXJS + React + TypeScript |
 | `apps/macos` | Floating always-on-top camera bubble for OBS / desktop | SwiftUI, Xcode |
+| `apps/windows` | Windows analog of `apps/macos` — same bubble + recording feature set | Electron, Node.js |
 | `apps/web` | Marketing site + `/w/{shareId}` watch pages + share/view API | Static + Vercel serverless + Supabase |
 | `scripts/install-macos-app.sh` | Build Release `.app` → `/Applications/MyPipCam.app` | bash + ImageMagick + `xcodebuild` |
 
@@ -25,9 +26,10 @@ Apps are independent. Always `cd` into the app you are building.
 
 | Need | When |
 | --- | --- |
-| **Node.js 20+** (22 OK) + npm | Extension and web |
+| **Node.js 20+** (22 OK) + npm | Extension, web, and the Windows app |
 | **Google Chrome** (or Chromium) | Load unpacked extension |
 | **macOS 14+ + Xcode 16+** | macOS app only |
+| **Windows 10 2004+ / 11** | Running the built Windows app (building/testing the source works from any OS; producing a real `.exe` installer needs Windows or CI — see `apps/windows/README.md`) |
 | **ImageMagick** (`magick` on PATH) | Only `./scripts/install-macos-app.sh` (icon generation) |
 | **Vercel CLI** (optional) | Local/prod deploy of `apps/web` |
 | **Supabase project** (optional) | Share links / view counts |
@@ -143,6 +145,23 @@ cd /path/to/MyPipCam
 ```
 
 Shared on-disk library with Chrome (optional): both pick the same folder, e.g. `~/Movies/MyPipCam`. See README.
+
+---
+
+## Windows app
+
+```bash
+cd apps/windows
+npm install
+npm start          # tray-only app — look for the camera icon in the system tray
+npm run dist:win    # real installer/.exe — Windows only (or via .github/workflows/windows-app-build.yml)
+```
+
+Electron analog of `apps/macos` — see `apps/windows/README.md` for architecture and the
+feature-parity table. Manual smoke tests (no UI harness, but they drive the real renderer via
+Chromium's fake media devices): `npm run test:library`, `npm run test:sources`,
+`npm run test:record-flow`. Shared on-disk library with Chrome (optional): same folder, e.g.
+`%USERPROFILE%\Videos\MyPipCam`.
 
 ---
 
